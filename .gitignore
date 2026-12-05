@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 # outputs of runs
-lattice_*
-lumps_out/
-scaling_lattice.*
+/lattice_*
+/lumps_out/
+/scaling_lattice.*
