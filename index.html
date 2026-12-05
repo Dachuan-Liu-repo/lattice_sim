@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice simulator for rolling modular robots · Dachuan Liu</title>
+<meta name="description" content="A simulator that plans how magnetic rolling modular robots rearrange themselves, from 20 modules in full physics to 100,000 on a lattice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<style>
+  /* Same tokens as the home page. One narrow column: title, film, four sizes, limits. */
+  :root {
+    --paper: #FFFFFF; --panel: #F2F5F8; --ink: #17202A; --muted: #5C6773; --rule: #DDE3E9; --accent: #1D5FA6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #151B21; --panel: #1E262E; --ink: #E4E9EE; --muted: #97A2AE; --rule: #2A333D; --accent: #7EBFE6; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #151B21; --panel: #1E262E; --ink: #E4E9EE; --muted: #97A2AE; --rule: #2A333D; --accent: #7EBFE6; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16.5px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .bar { border-bottom: 1px solid var(--rule); }
+  .bar-inner { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem; height: 4.2rem; display: flex; align-items: center; }
+  .brand { font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem 3.5rem; display: flex; flex-direction: column; gap: 2.4rem; }
+  h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.8rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.7rem; }
+  p { margin: 0; max-width: 42rem; }
+  .by { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+  .film { background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
+  .sizes { list-style: none; margin: 0; padding: 0; }
+  .sizes li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .sizes li:last-child { border-bottom: 1px solid var(--rule); }
+  .sizes b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1rem; font-weight: 500; }
+  .sizes a { white-space: nowrap; }
+  @media (max-width: 520px) { body { font-size: 16px; } .sizes li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="../">← Dachuan Liu</a></div></header>
+<main>
+  <section>
+    <h1>A lattice simulator for magnetic rolling modular robots</h1>
+    <p>Disc-shaped robots that roll around one another can rearrange themselves into new shapes. This simulator plans those moves and checks each one against magnet and friction forces.</p>
+    <p class="by">University of Michigan. Advisor: Prof. Steven Ceron</p>
+    <p class="links"><a href="https://dachuan-liu-repo.github.io/lattice_sim/connected_968.html">Interactive demo: 968 modules</a><a href="https://dachuan-liu-repo.github.io/lattice_sim/lattice_100000.html">Interactive demo: 100,000 modules</a><a href="https://github.com/Dachuan-Liu-repo/lattice_sim">Code on GitHub</a></p>
+  </section>
+
+  <div class="film"><video controls preload="metadata" playsinline poster="poster.jpg" src="demo.mp4"></video></div>
+
+  <section>
+    <h2>Four sizes</h2>
+    <ul class="sizes">
+      <li><b>20</b><span>Full rigid-body physics in MuJoCo: a block becomes a line.</span></li>
+      <li><b>968</b><span>One connected net of chains becomes one connected U. 38 groups join the standing wall one after another; all 968 target sites filled. <a href="https://dachuan-liu-repo.github.io/lattice_sim/connected_968.html">Try it</a></span></li>
+      <li><b>10,121</b><span>Earlier version, 370 groups that travel separately and are not connected to each other. 96% of target sites filled.</span></li>
+      <li><b>100,000</b><span>One structure, block to U: 15.8 million rolls planned and checked in two to three minutes. <a href="https://dachuan-liu-repo.github.io/lattice_sim/lattice_100000.html">Try it</a> (lattice only, 47 MB)</span></li>
+    </ul>
+  </section>
+
+  <p class="note">Limits: the connected run has been done only up to 968 modules, once per scene. In the 10,121-module run the U is built in separate segments, and forces between groups are not modelled. The planner, the simulator and the viewer are <a href="https://github.com/Dachuan-Liu-repo/lattice_sim">on GitHub</a>; the force and motion models are not public.</p>
+</main>
+</body>
+</html>
